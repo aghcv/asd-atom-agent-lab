@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/asd/schemas/atom_event.schema.json",
+  "title": "Atom Event",
+  "description": "Feature-only audiovisual atom emitted by a local detector.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_type",
+    "atom_id",
+    "dictionary_version",
+    "detector_id",
+    "detector_version",
+    "modality",
+    "t_start_s",
+    "t_end_s",
+    "value",
+    "confidence",
+    "quality_flags",
+    "privacy_level"
+  ],
+  "properties": {
+    "event_type": {
+      "const": "atom"
+    },
+    "device_id_hash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subject_id_hash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "session_id_hash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "atom_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "dictionary_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "detector_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_\\.\\-]*$"
+    },
+    "detector_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modality": {
+      "enum": ["audio", "visual", "multimodal", "quality"]
+    },
+    "t_start_s": {
+      "type": "number",
+      "minimum": 0
+    },
+    "t_end_s": {
+      "type": "number",
+      "minimum": 0
+    },
+    "value": {
+      "type": ["boolean", "number", "string", "object", "array", "null"]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "intensity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "units": {
+      "type": "string"
+    },
+    "quality_flags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_\\-]*$"
+      },
+      "uniqueItems": true
+    },
+    "privacy_level": {
+      "enum": ["feature_only", "aggregate_only", "debug_clip_allowed"]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

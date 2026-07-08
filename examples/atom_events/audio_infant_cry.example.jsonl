@@ -1,0 +1,1 @@
+{"event_type":"atom","atom_id":"audio_infant_cry","dictionary_version":"0.1.0","detector_id":"audio_infant_cry.example_stub","detector_version":"0.1.0","modality":"audio","t_start_s":0.0,"t_end_s":1.0,"value":false,"confidence":0.1,"intensity":0.0,"quality_flags":["example_stub","not_a_real_model"],"privacy_level":"feature_only"}

@@ -1,0 +1,190 @@
+dictionary_version: "0.1.0"
+checked: "2026-07-08"
+purpose: "Collaborator-facing atom dictionary for feature-only audiovisual atom detectors."
+
+time_window_defaults:
+  short_window_s: 1
+  medium_window_s: 5
+  long_window_s: 30
+
+storage_principle:
+  raw_media: "protected_or_local_only"
+  collaborator_output: "atom_events_only"
+  output_schema: "schemas/atom_event.schema.json"
+
+atoms:
+  - atom_id: audio_infant_cry
+    modality: audio
+    class: infant_state
+    definition: "Infant cry event present."
+    outputs: [presence, onset_s, offset_s, duration_s, intensity, confidence]
+    candidate_models: [ICSD_baseline, BEATs, PANNs, YAMNet]
+    candidate_datasets: [ICSD, Donate_a_Cry, CryCeleb]
+
+  - atom_id: audio_infant_fuss
+    modality: audio
+    class: infant_state
+    definition: "Non-cry negative or unsettled infant vocalization."
+    outputs: [presence, onset_s, offset_s, duration_s, intensity, confidence]
+    candidate_models: [BEATs, wav2vec2, HuBERT]
+    candidate_datasets: [HomeBank, BabyView, manual_gold_set]
+
+  - atom_id: audio_infant_babble
+    modality: audio
+    class: vocal_development
+    definition: "Speech-like prelinguistic infant vocalization."
+    outputs: [presence, rate_per_min, duration_s, canonical_proxy, diversity_proxy, confidence]
+    candidate_models: [wav2vec2, HuBERT, BEATs]
+    candidate_datasets: [HomeBank, BabyView, ACLEW_style_corpora, manual_gold_set]
+
+  - atom_id: audio_infant_laugh_squeal
+    modality: audio
+    class: affect_arousal
+    definition: "Positive or high-arousal infant vocalization such as laugh or squeal."
+    outputs: [presence, onset_s, offset_s, pitch_proxy, intensity, confidence]
+    candidate_models: [PANNs, BEATs, YAMNet]
+    candidate_datasets: [HomeBank, BabyView, manual_gold_set]
+
+  - atom_id: audio_snore_noisy_breath
+    modality: audio
+    class: respiration_sleep
+    definition: "Snore or noisy breathing event."
+    outputs: [presence, onset_s, offset_s, duration_s, event_density, confidence]
+    candidate_models: [ICSD_baseline, BEATs]
+    candidate_datasets: [ICSD]
+
+  - atom_id: audio_respiration_proxy
+    modality: audio
+    class: respiration_sleep
+    definition: "Audible breathing or respiratory periodicity when detectable from audio."
+    outputs: [presence, respiratory_rate_proxy, regularity, quality_score, confidence]
+    candidate_models: [BEATs, signal_processing_baseline, manual_finetune]
+    candidate_datasets: [ICSD, manual_gold_set]
+
+  - atom_id: audio_caregiver_speech
+    modality: audio
+    class: caregiver_context
+    definition: "Adult or caregiver speech audible."
+    outputs: [presence, onset_s, offset_s, duration_s, loudness, confidence]
+    candidate_models: [VAD, pyannote, PANNs, YAMNet]
+    candidate_datasets: [HomeBank, BabyView]
+
+  - atom_id: audio_caregiver_song_soothe
+    modality: audio
+    class: caregiver_context
+    definition: "Caregiver singing, shushing, or soothing vocalization."
+    outputs: [presence, onset_s, offset_s, duration_s, prosody_proxy, confidence]
+    candidate_models: [BEATs, PANNs, manual_finetune]
+    candidate_datasets: [HomeBank, BabyView, manual_gold_set]
+
+  - atom_id: audio_speaker_turn_exchange
+    modality: audio
+    class: interaction
+    definition: "Alternating infant and caregiver vocal activity."
+    outputs: [turn_count, latency_s, overlap_s, reciprocity_score, confidence]
+    candidate_models: [VAD, pyannote, infant_adult_vocal_classifier]
+    candidate_datasets: [HomeBank, BabyView]
+
+  - atom_id: audio_environment_context
+    modality: audio
+    class: context
+    definition: "Non-social sounds such as music, toy sounds, TV, household noise, or alarms."
+    outputs: [sound_label, onset_s, offset_s, duration_s, intensity, confidence]
+    candidate_models: [PANNs, YAMNet, BEATs]
+    candidate_datasets: [AudioSet, HomeBank, BabyView]
+
+  - atom_id: visual_infant_present
+    modality: visual
+    class: visibility
+    definition: "Infant is visible in frame."
+    outputs: [presence, bbox, mask_ref, visibility_score, confidence]
+    candidate_models: [YOLO, RT_DETR, SAM2]
+    candidate_datasets: [AIR400, BabyView, manual_gold_set]
+
+  - atom_id: visual_caregiver_present
+    modality: visual
+    class: caregiver_context
+    definition: "Caregiver face, body, or hand visible."
+    outputs: [presence, bbox, body_part, proximity_to_infant, confidence]
+    candidate_models: [YOLO, MediaPipe, SAM2]
+    candidate_datasets: [BabyView, Databrary_style_interaction_video, manual_gold_set]
+
+  - atom_id: visual_sleep_wake_state
+    modality: visual
+    class: sleep_arousal
+    definition: "Infant appears asleep, awake, drowsy, or aroused."
+    outputs: [state_label, state_probability, dwell_time_s, transition_flag, confidence]
+    candidate_models: [video_classifier, motion_features, eye_state_model]
+    candidate_datasets: [AIR400, awake_social_clips, manual_gold_set]
+
+  - atom_id: visual_eye_open_closed
+    modality: visual
+    class: sleep_arousal
+    definition: "Infant eyes are open or closed when face is visible."
+    outputs: [state_label, openness_score, duration_s, confidence]
+    candidate_models: [OpenFace, MediaPipe, infant_face_model]
+    candidate_datasets: [BabyView, manual_gold_set]
+
+  - atom_id: visual_head_orientation
+    modality: visual
+    class: orienting
+    definition: "Infant head direction or turn event."
+    outputs: [yaw_proxy, pitch_proxy, roll_proxy, turn_event, confidence]
+    candidate_models: [pose_model, OpenFace, MediaPipe]
+    candidate_datasets: [BabyView, manual_gold_set]
+
+  - atom_id: visual_gaze_proxy
+    modality: visual
+    class: orienting
+    definition: "Approximate gaze target, such as caregiver, object, or camera."
+    outputs: [target_label, dwell_time_s, shift_event, confidence]
+    candidate_models: [face_landmarks, gaze_model, VLM_teacher]
+    candidate_datasets: [BabyView, SAYCam, manual_gold_set]
+
+  - atom_id: visual_facial_affect
+    modality: visual
+    class: affect_arousal
+    definition: "Visible infant facial affect such as smile, distress, neutral, or grimace."
+    outputs: [affect_label, valence_proxy, arousal_proxy, peak_intensity, confidence]
+    candidate_models: [OpenFace, MediaPipe, infant_expression_model]
+    candidate_datasets: [BabyView, manual_gold_set]
+
+  - atom_id: visual_posture
+    modality: visual
+    class: motor
+    definition: "Infant body posture such as supine, prone, side, sitting, or held."
+    outputs: [posture_label, duration_s, transition_flag, confidence]
+    candidate_models: [AggPose, ViTPose, MMPose, SMaL_model]
+    candidate_datasets: [AIR400, SMaL, Infant_AAGCN, SyRIP]
+
+  - atom_id: visual_limb_motion
+    modality: visual
+    class: motor
+    definition: "Gross limb/body movement."
+    outputs: [motion_energy, asymmetry_proxy, jerk_proxy, periodicity, entropy, confidence]
+    candidate_models: [optical_flow, pose_trajectory_model, VideoMAE, InternVideo]
+    candidate_datasets: [Infant_AAGCN, AIR400, manual_gold_set]
+
+  - atom_id: visual_self_regulation
+    modality: visual
+    class: regulation
+    definition: "Self-soothing or regulatory behavior such as hand-to-mouth or settling movement."
+    outputs: [presence, onset_s, offset_s, duration_s, intensity, confidence]
+    candidate_models: [pose_event_classifier, VLM_teacher]
+    candidate_datasets: [BabyView, manual_gold_set]
+
+  - atom_id: visual_social_trigger
+    modality: visual
+    class: caregiver_context
+    definition: "Caregiver visual trigger such as entering frame, face presentation, hand approach, touch, or object presentation."
+    outputs: [trigger_type, onset_s, offset_s, proximity_to_infant, confidence]
+    candidate_models: [YOLO, SAM2, VLM_teacher]
+    candidate_datasets: [BabyView, manual_gold_set]
+
+  - atom_id: visual_occlusion_quality
+    modality: visual
+    class: quality
+    definition: "Visibility degradation from blanket, crib rail, darkness, infrared mode, blur, or camera angle."
+    outputs: [quality_label, visibility_score, occlusion_fraction, confidence]
+    candidate_models: [image_quality_model, segmentation_model, SAM2]
+    candidate_datasets: [AIR400, SMaL, manual_gold_set]

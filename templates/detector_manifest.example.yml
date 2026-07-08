@@ -1,0 +1,45 @@
+detector_id: audio_infant_cry.beats_icsd
+detector_version: 0.1.0
+dictionary_version: 0.1.0
+modality: audio
+supported_atoms:
+  - audio_infant_cry
+
+entrypoint:
+  type: shell
+  command: ./run_detector.sh --input INPUT --output OUTPUT --config configs/default.yml --dictionary-version 0.1.0
+
+output_schema: schemas/atom_event.schema.json
+
+artifact:
+  kind: bundle
+  uri: controlled-artifact-store/audio_infant_cry.beats_icsd/0.1.0/bundle.zip
+  sha256: 0000000000000000000000000000000000000000000000000000000000000000
+  license: research-use-only
+
+training_data:
+  - name: ICSD
+    access_level: restricted
+    contains_protected_media: false
+    notes: Infant cry and snoring detection benchmark.
+
+validation:
+  dataset: ICSD held-out validation split plus local synthetic smoke fixtures
+  metrics:
+    precision: 0.0
+    recall: 0.0
+    f1: 0.0
+    onset_mae_s: 0.0
+    offset_mae_s: 0.0
+  report_path: validation_report.md
+
+privacy:
+  reads_raw_media: true
+  retains_raw_media: false
+  exports_raw_media: false
+  exports_transcripts: false
+  exports_face_crops: false
+  notes: Exports atom JSONL only. No waveform snippets or transcript text.
+
+created_by: collaborator-name
+created_at: "2026-07-08T00:00:00Z"

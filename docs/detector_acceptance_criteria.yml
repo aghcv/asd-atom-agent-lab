@@ -1,0 +1,85 @@
+criteria_version: "0.1.0"
+checked: "2026-07-08"
+purpose: "Minimum evidence required before an external atom detector can be registered in the in-house framework."
+
+global_required_gates:
+  schema:
+    required: true
+    rule: "Every external detector output line must validate against the atom JSON schema."
+  privacy:
+    required: true
+    blocked_exports:
+      - raw_video_frames
+      - raw_audio_waveforms
+      - face_crops
+      - speech_transcripts
+      - protected_media_paths
+  reliability:
+    required: true
+    fail_closed: true
+    rule: "Low-quality inputs should produce low confidence or quality flags, not confident labels."
+
+performance_defaults:
+  target_realtime_factor_max: 1.0
+  max_memory_gb: 8
+  batch_mode_allowed: true
+  edge_mode_required_for_initial_acceptance: false
+
+atom_level_defaults:
+  minimum_validation_windows: 100
+  minimum_positive_events: 25
+  metrics:
+    precision_min: 0.80
+    recall_min: 0.75
+    f1_min: 0.77
+    onset_mae_s_max: 1.0
+    offset_mae_s_max: 1.5
+    calibration_error_max: 0.15
+
+atom_overrides:
+  audio_infant_cry:
+    precision_min: 0.85
+    recall_min: 0.85
+    f1_min: 0.85
+    onset_mae_s_max: 0.5
+  audio_snore_noisy_breath:
+    precision_min: 0.80
+    recall_min: 0.75
+    f1_min: 0.77
+  audio_caregiver_speech:
+    precision_min: 0.85
+    recall_min: 0.80
+    f1_min: 0.82
+  audio_infant_babble:
+    precision_min: 0.75
+    recall_min: 0.70
+    f1_min: 0.72
+    note: "Early acceptance can be experimental because infant vocalization boundaries are harder."
+  visual_infant_present:
+    precision_min: 0.90
+    recall_min: 0.90
+    f1_min: 0.90
+  visual_caregiver_present:
+    precision_min: 0.85
+    recall_min: 0.80
+    f1_min: 0.82
+  visual_limb_motion:
+    f1_min: 0.80
+    note: "For continuous motion outputs, report correlation or mean absolute error in addition to event F1."
+  visual_head_orientation:
+    f1_min: 0.75
+    angular_error_deg_max: 20
+  visual_sleep_wake_state:
+    precision_min: 0.80
+    recall_min: 0.80
+    f1_min: 0.80
+
+acceptance_status:
+  experimental:
+    rule: "Passes schema and privacy gates but has limited validation or domain coverage."
+  baseline:
+    rule: "Passes global gates and default or atom-specific metric thresholds."
+  accepted:
+    rule: "Passes thresholds on public/manual validation and local in-house smoke tests."
+  rejected:
+    rule: "Fails schema, privacy, checksum, or minimum validation criteria."
