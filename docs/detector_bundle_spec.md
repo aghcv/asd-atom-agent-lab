@@ -2,6 +2,17 @@
 
 Every released atom detector should be delivered as a bundle that can be tested without access to the collaborator's full training repository.
 
+The easiest path is to generate a detector repository first:
+
+```bash
+python3 scripts/create_detector_project.py \
+  --atom-id audio_infant_cry \
+  --detector-id audio_infant_cry.your_lab \
+  --out ../audio_infant_cry_agent
+```
+
+The generated repo includes `make smoke` and `make bundle`.
+
 ## Required Files
 
 ```text
@@ -25,6 +36,19 @@ detector_bundle/
 ```
 
 The command may call Python, R, MATLAB, a compiled binary, a container, or a cloud-free local package. It must not require protected in-house code.
+
+## Artifact Transfer
+
+The collaborator repository owns development, training, annotation notes, and maintenance. The release artifact is the versioned object that the in-house framework can fetch and test.
+
+Supported artifact patterns:
+
+- GitHub Release asset containing the detector bundle and checksum
+- Hugging Face model repository with pinned revision
+- public container image with pinned digest
+- public package version with checksum
+
+The artifact location and SHA-256 checksum must be recorded in `detector_manifest.yml`. If a trained model is small and allowed to be redistributed, it may be included under `models/` or `weights/` inside the bundle. If it is large, publish it as a separate versioned artifact and point to it from the manifest. The private in-house registry will pin accepted detector versions by atom ID, detector ID, detector version, artifact URI, and checksum.
 
 ## Required Output
 

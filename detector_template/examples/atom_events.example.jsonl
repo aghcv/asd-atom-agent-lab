@@ -1,0 +1,1 @@
+{"event_type":"atom","atom_id":"{{ATOM_ID}}","dictionary_version":"{{DICTIONARY_VERSION}}","detector_id":"{{DETECTOR_ID}}","detector_version":"{{DETECTOR_VERSION}}","modality":"{{MODALITY}}","t_start_s":0.0,"t_end_s":1.0,"value":false,"confidence":0.1,"intensity":0.0,"quality_flags":["template_stub","not_a_real_model"],"privacy_level":"feature_only"}

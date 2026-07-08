@@ -49,8 +49,8 @@ def validate_event(event: dict, line_no: int) -> list[str]:
         errors.append(f"line {line_no}: missing required fields: {', '.join(missing)}")
     if event.get("event_type") != "atom":
         errors.append(f"line {line_no}: event_type must be 'atom'")
-    if event.get("modality") not in {"audio", "visual", "quality"}:
-        errors.append(f"line {line_no}: modality must be audio, visual, or quality")
+    if event.get("modality") not in {"audio", "visual", "multimodal", "quality"}:
+        errors.append(f"line {line_no}: modality must be audio, visual, multimodal, or quality")
     if event.get("privacy_level") not in {"feature_only", "aggregate_only", "debug_clip_allowed"}:
         errors.append(f"line {line_no}: invalid privacy_level")
     confidence = event.get("confidence")

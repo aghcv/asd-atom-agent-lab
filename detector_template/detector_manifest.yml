@@ -1,0 +1,43 @@
+detector_id: "{{DETECTOR_ID}}"
+detector_version: "{{DETECTOR_VERSION}}"
+dictionary_version: "{{DICTIONARY_VERSION}}"
+modality: "{{MODALITY}}"
+supported_atoms:
+  - "{{ATOM_ID}}"
+
+entrypoint:
+  type: shell
+  command: ./run_detector.sh --input INPUT --output OUTPUT --config configs/default.yml --dictionary-version {{DICTIONARY_VERSION}}
+
+output_schema: schemas/atom_event.schema.json
+
+artifact:
+  kind: bundle
+  uri: TODO_RELEASE_ASSET_URI
+  sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+  license: TODO_LICENSE
+
+training_data:
+  - name: TODO_DATASET
+    access_level: public
+    contains_protected_media: false
+    notes: TODO
+
+validation:
+  dataset: TODO_VALIDATION_DATASET
+  metrics:
+    precision: 0.0
+    recall: 0.0
+    f1: 0.0
+  report_path: validation_report.md
+
+privacy:
+  reads_raw_media: true
+  retains_raw_media: false
+  exports_raw_media: false
+  exports_transcripts: false
+  exports_face_crops: false
+  notes: Exports feature-only atom JSONL.
+
+created_by: TODO_NAME
+created_at: "{{CREATED_AT}}"

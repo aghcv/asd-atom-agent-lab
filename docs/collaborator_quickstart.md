@@ -12,13 +12,35 @@ docs/atom_dictionary.yml
 
 Start small. A good first detector emits one atom with clear onset, offset, confidence, and quality flags.
 
-## 2. Build In Your Own Repository
+## 2. Generate Your Detector Repository
+
+Use the generator to create a self-contained starter repo for your atom:
+
+```bash
+git clone https://github.com/aghcv/asd-atom-agent-lab.git
+cd asd-atom-agent-lab
+
+python3 scripts/create_detector_project.py \
+  --atom-id audio_infant_cry \
+  --detector-id audio_infant_cry.your_lab \
+  --out ../audio_infant_cry_agent
+```
+
+The generated repository includes:
+
+- required command wrapper
+- schema and validation tools
+- bundle packager
+- manifest, model card, and validation report files
+- placeholder detector that passes a smoke test
+
+## 3. Build In Your Own Repository
 
 Your repository can contain training code, notebooks, experiment tracking, data loaders, and model weights. You own that repo and its maintenance.
 
 This lab repo only cares about the release bundle and whether it passes acceptance tests.
 
-## 3. Emit Atom Events
+## 4. Emit Atom Events
 
 Your detector must write JSONL:
 
@@ -28,7 +50,29 @@ Your detector must write JSONL:
 
 Do not include raw media paths, waveform snippets, frame data, face crops, transcripts, or protected identifiers in the exported atom rows.
 
-## 4. Package The Bundle
+## 5. Validate Locally
+
+Run:
+
+```bash
+make smoke
+```
+
+At minimum, confirm:
+
+- output JSONL is valid JSON
+- each row has required atom fields
+- timestamps are relative, not wall-clock times
+- no raw media or transcripts are exported
+- metrics meet `docs/detector_acceptance_criteria.yml` or the release is clearly marked experimental
+
+## 6. Package The Bundle
+
+Run:
+
+```bash
+make bundle
+```
 
 Release a bundle with:
 
@@ -47,22 +91,26 @@ Use:
 - `templates/model_card_template.md`
 - `templates/validation_report_template.md`
 
-## 5. Validate Locally
+The generated project already has working copies of these files.
 
-At minimum, run your detector on a small non-protected fixture and confirm:
+## 7. Publish The Trained Artifact
 
-- output JSONL is valid JSON
-- each row has required atom fields
-- timestamps are relative, not wall-clock times
-- no raw media or transcripts are exported
-- metrics meet `docs/detector_acceptance_criteria.yml` or the release is clearly marked experimental
+Publish the trained detector artifact as one of:
 
-## 6. Submit For Integration
+- GitHub Release asset attached to your detector repository
+- Hugging Face model repository
+- public container image
+- public package with pinned version and checksum
+
+Record the artifact URI and SHA-256 checksum in `detector_manifest.yml`. If the model weights are small and licensing allows it, they can be inside the release bundle. If the weights are large, the bundle can contain the wrapper plus a pinned public artifact reference.
+
+## 8. Submit For Integration
 
 Send the in-house maintainer:
 
 - detector bundle
 - artifact checksum
+- artifact URI
 - model card
 - validation report
 - sample output JSONL on a non-protected fixture

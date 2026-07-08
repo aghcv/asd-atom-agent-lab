@@ -1,0 +1,11 @@
+detector_id: "{{DETECTOR_ID}}"
+detector_version: "{{DETECTOR_VERSION}}"
+atom_id: "{{ATOM_ID}}"
+modality: "{{MODALITY}}"
+
+thresholds:
+  confidence_min: 0.5
+
+runtime:
+  batch_mode: true
+  edge_mode: false

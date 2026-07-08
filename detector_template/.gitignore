@@ -1,0 +1,51 @@
+# Python/cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local environment
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Raw/protected media and subject-level data
+data/raw/
+data/interim/
+data/protected/
+data/external/
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.hdf5
+*.h5
+
+# Model weights and large artifacts
+models/**/*.pt
+models/**/*.pth
+models/**/*.ckpt
+models/**/*.onnx
+models/**/*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+
+# Generated outputs
+tmp/
+outputs/
+dist/
+build/
+
+# Annotation exports that may contain sensitive metadata
+annotations/exports/
